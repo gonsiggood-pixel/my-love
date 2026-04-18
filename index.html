@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, My Love 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #f2738a;
+    --blush: #fce4ec;
+    --peach: #ffb3c1;
+    --cream: #fff9f5;
+    --mauve: #c9647a;
+    --soft-gold: #f0c27f;
+    --text: #4a2833;
+    --light-text: #9b6b78;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E🌸%3C/text%3E%3C/svg%3E") 12 12, auto;
+  }
+
+  /* Floating hearts background */
+  #hearts-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bg-heart {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0.12;
+    font-size: 1.2rem;
+    bottom: -50px;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.12; }
+    50% { opacity: 0.2; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 60% 30%, #ffe0ea 0%, var(--cream) 70%);
+  }
+
+  .hero-petals {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: petalFall linear infinite;
+    opacity: 0.5;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .heart-big {
+    font-size: 5rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: inline-block;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px #f2738a88);
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.18); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.12); }
+    70% { transform: scale(1); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: var(--mauve);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--light-text);
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .scroll-hint {
+    margin-top: 3rem;
+    color: var(--light-text);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* Sections */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 4rem 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--mauve);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  /* Love counter */
+  .counter-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 8px 40px #f2738a22;
+    border: 2px solid #fce4ec;
+    margin-bottom: 2rem;
+  }
+
+  .counter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--rose);
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+    margin: 0.5rem 0;
+  }
+
+  .counter-label {
+    font-size: 0.85rem;
+    color: var(--light-text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  /* Hug button */
+  .hug-section {
+    text-align: center;
+    background: linear-gradient(135deg, #ffe8f0, #fff0f5);
+    border-radius: 32px;
+    padding: 3rem 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 4px 30px #f2738a18;
+  }
+
+  .hug-btn {
+    background: var(--rose);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px #f2738a55;
+    margin-top: 1rem;
+  }
+
+  .hug-btn:hover { transform: scale(1.07); box-shadow: 0 10px 28px #f2738a77; }
+  .hug-btn:active { transform: scale(0.96); }
+
+  .hug-count {
+    display: block;
+    margin-top: 1rem;
+    color: var(--light-text);
+    font-size: 0.95rem;
+  }
+
+  /* Reasons I love you */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .reason-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border-left: 4px solid var(--rose);
+    box-shadow: 0 4px 20px #f2738a12;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .reason-card:hover {
+    transform: translateY(-4px) rotate(-0.5deg);
+    box-shadow: 0 10px 30px #f2738a25;
+  }
+
+  .reason-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .reason-text { font-size: 0.95rem; color: var(--text); line-height: 1.5; }
+
+  /* Mood picker */
+  .mood-section {
+    background: white;
+    border-radius: 28px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 30px #f2738a15;
+    text-align: center;
+  }
+
+  .mood-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+  }
+
+  .mood-btn {
+    background: var(--blush);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    padding: 0.6rem 1.2rem;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+
+  .mood-btn:hover { border-color: var(--rose); transform: scale(1.05); }
+  .mood-btn.active { background: var(--rose); color: white; border-color: var(--rose); }
+
+  .mood-response {
+    font-size: 1.1rem;
+    color: var(--mauve);
+    font-style: italic;
+    min-height: 2.5rem;
+    transition: opacity 0.4s;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Shake me jar */
+  .jar-section {
+    text-align: center;
+  }
+
+  .jar {
+    font-size: 5rem;
+    display: inline-block;
+    cursor: pointer;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 4px 8px #f2738a44);
+    user-select: none;
+  }
+
+  .jar:active { transform: scale(0.9); }
+
+  .jar.shaking {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    10% { transform: translateX(-8px) rotate(-5deg); }
+    20% { transform: translateX(8px) rotate(5deg); }
+    30% { transform: translateX(-6px) rotate(-3deg); }
+    40% { transform: translateX(6px) rotate(3deg); }
+    50% { transform: translateX(-4px) rotate(-2deg); }
+    60% { transform: translateX(4px) rotate(2deg); }
+    80% { transform: translateX(0) rotate(0); }
+  }
+
+  .jar-message {
+    margin-top: 1.2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--mauve);
+    font-style: italic;
+    min-height: 2rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .jar-message.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+  /* Love letter */
+  .letter {
+    background: #fffdf8;
+    border: 2px dashed var(--peach);
+    border-radius: 20px;
+    padding: 2.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--text);
+    position: relative;
+    box-shadow: 0 4px 20px #f2738a14;
+  }
+
+  .letter::before {
+    content: '💌';
+    position: absolute;
+    top: -1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+  }
+
+  .letter p { margin-bottom: 1rem; }
+
+  /* Starry night button */
+  .stars-toggle {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    background: var(--text);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.7rem 1.3rem;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px #4a283355;
+    transition: transform 0.2s;
+  }
+
+  .stars-toggle:hover { transform: scale(1.07); }
+
+  body.night-mode {
+    background: #1a0a12;
+    color: #fce4ec;
+  }
+
+  body.night-mode .hero {
+    background: radial-gradient(ellipse at 60% 30%, #3d1028 0%, #1a0a12 70%);
+  }
+
+  body.night-mode .counter-card,
+  body.night-mode .reason-card,
+  body.night-mode .mood-section,
+  body.night-mode .letter {
+    background: #2a0f1e;
+    border-color: #4a2035;
+  }
+
+  body.night-mode h1, body.night-mode .section-title { color: var(--peach); }
+  body.night-mode .subtitle, body.night-mode .counter-label,
+  body.night-mode .reason-text, body.night-mode .hug-count { color: #c9a0b0; }
+  body.night-mode .hug-section { background: linear-gradient(135deg, #2a0f1e, #1a0a12); }
+  body.night-mode .mood-btn { background: #3d1a2c; color: #fce4ec; }
+  body.night-mode .polaroid { background: #2a0f1e; }
+  body.night-mode .stars-toggle { background: var(--rose); }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: confettiFall 1.2s ease-out forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(200px) rotate(720deg); opacity: 0; }
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--light-text);
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer .big-heart { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+
+  .divider {
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 0.5rem;
+    color: var(--peach);
+    margin: 0.5rem 0 3rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div id="hearts-bg"></div>
+
+<!-- Night mode toggle -->
+<button class="stars-toggle" onclick="toggleNight()">🌙 Night Mode</button>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-petals" id="petals"></div>
+  <div class="heart-big">💖</div>
+  <h1>Hey <em>You</em>,<br>My Favorite Person</h1>
+  <p class="subtitle">a little corner of the internet, made just for you ✨</p>
+  <div class="scroll-hint">↓ scroll to feel the love ↓</div>
+</div>
+
+<!-- LOVE COUNTER -->
+<section>
+  <h2 class="section-title">Our Love in Numbers 🌷</h2>
+  <div class="counter-card">
+    <div class="counter-grid">
+      <div>
+        <span class="counter-num" id="days">0</span>
+        <span class="counter-label">Days Together</span>
+      </div>
+      <div>
+        <span class="counter-num" id="hugs-given">0</span>
+        <span class="counter-label">Virtual Hugs</span>
+      </div>
+      <div>
+        <span class="counter-num">∞</span>
+        <span class="counter-label">Love for You</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">🌸 ♡ 🌸</div>
+
+<!-- HUG BUTTON -->
+<section>
+  <div class="hug-section">
+    <h2 class="section-title">Need a Hug? 🤗</h2>
+    <p style="color: var(--light-text);">Click whenever you need one — I'm always here!</p>
+    <button class="hug-btn" onclick="sendHug()">Give Me a Hug! 🫂</button>
+    <span class="hug-count" id="hug-msg">You haven't asked for a hug yet... don't be shy!</span>
+  </div>
+</section>
+
+<div class="divider">🌸 ♡ 🌸</div>
+
+<!-- REASONS I LOVE YOU -->
+<section>
+  <h2 class="section-title">100 Reasons I Love You 💕</h2>
+  <div class="reasons-grid" id="reasons-grid"></div>
+</section>
+
+<div class="divider">🌸 ♡ 🌸</div>
+
+<!-- MOOD PICKER -->
+<section>
+  <div class="mood-section">
+    <h2 class="section-title">How Are You Feeling? 🌈</h2>
+    <p style="color: var(--light-text); font-size: 0.95rem;">Tell me your mood and I'll know what to say</p>
+    <div class="mood-grid" id="mood-grid"></div>
+    <p class="mood-response" id="mood-response">Pick a mood above 💭</p>
+  </div>
+</section>
+
+<div class="divider">🌸 ♡ 🌸</div>
+
+<!-- JAR OF SWEET NOTES -->
+<section>
+  <div class="jar-section">
+    <h2 class="section-title">Shake for a Sweet Note 🍯</h2>
+    <p style="color: var(--light-text); text-align: center; margin-bottom: 1.5rem;">Tap the jar for a surprise message!</p>
+    <span class="jar" id="jar" onclick="shakeJar()">🫙</span>
+    <p class="jar-message" id="jar-msg"></p>
+  </div>
+</section>
+
+
+
+
+<!-- LOVE LETTER -->
+<section>
+  <h2 class="section-title">A Letter From My Heart 💌</h2>
+  <div class="letter">
+    <p>My love,</p>
+    <p>I made this little page because sometimes words get stuck in my throat when I look at you, and I needed somewhere to put all this feeling.</p>
+    <p>You are the first thing I think about in the morning and the last smile I carry to sleep. You make ordinary days feel like tiny adventures, and your laugh is genuinely my favorite sound in the whole world.</p>
+    <p>I don't say it enough — but you deserve to know: choosing you, every single day, is the easiest thing I've ever done.</p>
+    <p>So here it is, written in pixels and petals — I love you, deeply, truly, and with my whole silly heart. 🌸</p>
+    <p style="text-align: right; margin-top: 1.5rem;">Forever yours, 💕</p>
+  </div>
+</section>
+
+<footer>
+  <span class="big-heart">💗</span>
+  Made with every bit of love I have · just for you
+</footer>
+
+<script>
+  // --- Floating hearts background ---
+  const heartsBg = document.getElementById('hearts-bg');
+  const heartChars = ['💕','🌸','✨','💗','🌷','💖','🌺','💓'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('span');
+    h.className = 'bg-heart';
+    h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.animationDuration = (8 + Math.random() * 10) + 's';
+    h.style.animationDelay = (Math.random() * 10) + 's';
+    h.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem';
+    heartsBg.appendChild(h);
+  }
+
+  // --- Falling petals ---
+  const petalsEl = document.getElementById('petals');
+  const petalEmojis = ['🌸','🌷','🌺','✿','❀'];
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = '-40px';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    petalsEl.appendChild(p);
+  }
+
+  // --- Days counter (set your start date here!) ---
+  const startDate = new Date('2026-01-11');
+  const today = new Date();
+  const days = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+  animateCount('days', days > 0 ? days : 365);
+
+  function animateCount(id, target) {
+    let cur = 0;
+    const el = document.getElementById(id);
+    const step = Math.max(1, Math.floor(target / 60));
+    const timer = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = cur.toLocaleString();
+      if (cur >= target) clearInterval(timer);
+    }, 24);
+  }
+
+  // --- Hug button ---
+  let hugCount = 0;
+  const hugMessages = [
+    "I'm hugging you so tight right now! 🫂",
+    "Squeezing you extra hard! 💗",
+    "Here's a warm hug and a kiss! 💋",
+    "Arms wide open, always for you! 🌸",
+    "This hug comes with extra love! ✨",
+    "You can have ALL the hugs! 🫶",
+    "Hugging you until you smile! 😊💕"
+  ];
+
+  function sendHug() {
+    hugCount++;
+    document.getElementById('hugs-given').textContent = hugCount;
+    document.getElementById('hug-msg').textContent = hugMessages[(hugCount - 1) % hugMessages.length];
+    spawnConfetti(event || { clientX: window.innerWidth/2, clientY: window.innerHeight/2 });
+  }
+
+  // Confetti
+  function spawnConfetti(e) {
+    const colors = ['#f2738a','#ffb3c1','#f0c27f','#c9647a','#fce4ec','#ff85a1'];
+    for (let i = 0; i < 16; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = (e.clientX + (Math.random()-0.5)*80) + 'px';
+      c.style.top = (e.clientY + (Math.random()-0.5)*40) + 'px';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.animationDelay = (Math.random()*0.3) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 1500);
+    }
+  }
+
+  document.querySelector('.hug-btn').addEventListener('click', spawnConfetti);
+
+  // --- Reasons I love you ---
+  const reasons = [
+    { icon: '😂', text: 'The way you laugh at your own jokes before the punchline' },
+    { icon: '🌙', text: 'How you look in the morning light — breathtaking' },
+    { icon: '💪', text: 'Your quiet strength when life gets hard' },
+    { icon: '🎵', text: 'The songs you hum when you think no one is listening' },
+    { icon: '🌿', text: 'How much you care about tiny details' },
+    { icon: '🤝', text: 'You always know when I need silence and when I need words' },
+    { icon: '📚', text: 'Your curiosity about everything in this world' },
+    { icon: '🌟', text: 'The way you light up every room you walk into' },
+    { icon: '🫶', text: 'Your kindness, which you give so freely' },
+    { icon: '🌸', text: 'Simply because you are you — that is more than enough' },
+  ];
+
+  const rg = document.getElementById('reasons-grid');
+  reasons.forEach((r, i) => {
+    const el = document.createElement('div');
+    el.className = 'reason-card';
+    el.innerHTML = `<div class="reason-icon">${r.icon}</div><div class="reason-text">${r.text}</div>`;
+    el.style.animationDelay = i * 0.1 + 's';
+    rg.appendChild(el);
+  });
+
+  // --- Mood picker ---
+  const moods = [
+    { label: '😊 Happy', resp: 'Your smile is literally my favorite thing. Keep shining! ☀️' },
+    { label: '😢 Sad', resp: 'Come here. I have a hug with your name on it. You are never alone. 💗' },
+    { label: '😴 Tired', resp: 'Rest, my love. You work so hard. I am so proud of you. 🌙' },
+    { label: '😡 Angry', resp: 'Breathe. Rant to me, I am all ears and absolutely on your side. 🔥' },
+    { label: '🥰 Loved', resp: 'Good! Because you are endlessly loved — especially by me. 💕' },
+    { label: '😰 Anxious', resp: 'Hey. Breathe with me. In... and out. You have gotten through hard things before. 🌸' },
+    { label: '🥳 Excited', resp: 'Tell me EVERYTHING! Your excitement is contagious! 🎉' },
+    { label: '🤔 Confused', resp: 'Let\'s figure it out together. Two heads (and lots of love) always help. 💡' },
+  ];
+
+  const mg = document.getElementById('mood-grid');
+  moods.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'mood-btn';
+    btn.textContent = m.label;
+    btn.onclick = () => {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const resp = document.getElementById('mood-response');
+      resp.style.opacity = 0;
+      setTimeout(() => {
+        resp.textContent = m.resp;
+        resp.style.opacity = 1;
+      }, 200);
+    };
+    mg.appendChild(btn);
+  });
+
+  // --- Jar of notes ---
+  const sweetNotes = [
+    'You are my favorite notification. 💌',
+    'The world is genuinely better because you are in it.',
+    'You are the plot twist I never saw coming — and the best thing that ever happened.',
+    'I think about you more than I think about food. That is saying a lot. 🍜',
+    'You deserve every soft and beautiful thing.',
+    'Even on bad days, loving you is the easiest part.',
+    'Your voice is my favorite sound.',
+    'You make ordinary moments feel like magic.',
+    'I choose you. Today, tomorrow, and every boring Tuesday after that.',
+    'Honestly? I just really, really like you. 🌷',
+    'You are my home.',
+    'I fall a little more every time you laugh.',
+  ];
+
+  let jarShaking = false;
+  function shakeJar() {
+    if (jarShaking) return;
+    jarShaking = true;
+    const jar = document.getElementById('jar');
+    const msg = document.getElementById('jar-msg');
+    jar.classList.add('shaking');
+    msg.classList.remove('show');
+    setTimeout(() => {
+      jar.classList.remove('shaking');
+      msg.textContent = sweetNotes[Math.floor(Math.random() * sweetNotes.length)];
+      msg.classList.add('show');
+      jarShaking = false;
+    }, 550);
+  }
+
+
+  // --- Night mode ---
+  function toggleNight() {
+    document.body.classList.toggle('night-mode');
+    const btn = document.querySelector('.stars-toggle');
+    btn.textContent = document.body.classList.contains('night-mode') ? '☀️ Day Mode' : '🌙 Night Mode';
+  }
+
+  // --- Click anywhere to spawn tiny hearts ---
+  document.addEventListener('click', function(e) {
+    if (e.target.tagName === 'BUTTON') return;
+    const h = document.createElement('span');
+    h.textContent = ['💕','🌸','✨','💗','💖'][Math.floor(Math.random()*5)];
+    h.style.cssText = `position:fixed;left:${e.clientX-10}px;top:${e.clientY-10}px;font-size:1.4rem;pointer-events:none;z-index:9999;animation:floatUp 1.2s ease-out forwards;`;
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1300);
+  });
+</script>
+</body>
+</html>
